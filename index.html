@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · المشتقة من المبادئ الأولى</title>
+<meta name="description" content="ميل الوتر بيقرب من ميل المماس لما الخطوة h تصغر: جدول النهايات، والمشتقة الدقيقة، ومعادلة المماس، ورسم بياني للوتر والمماس.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number], select {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.8);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; width:150px;
+  }
+  input[type=number]:focus, select:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:8px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; }
+  th, td { border-bottom:1px solid rgba(196,160,205,.22); padding:8px 6px; text-align:right; }
+  th { color:var(--dim); font-weight:600; font-size:12.5px; }
+  td.num { direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, monospace; }
+  .chart { width:100%; height:auto; margin-top:12px; display:block; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number], select { width:120px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· المشتقة من المبادئ الأولى</span></h1>
+  <p class="sub">ميل الوتر بين نقطتين بيقرب من ميل المماس عند نقطة واحدة لما المسافة بينهم تصغر. الصفحة بتوريك الجدول، والمشتقة الدقيقة، ومعادلة المماس، ورسم للوتر والمماس مع بعض.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. المشتقة الدقيقة عند نقطة</h2>
+    <p class="hint">المشتقة هي نهاية ميل الوتر لما <span class="ltr">h</span> تقرب من الصفر: <span class="ltr">f′(x) = lim (f(x+h) − f(x)) / h</span>.</p>
+    <div class="row">
+      <span class="field"><label for="fn">الدالة</label><select id="fn"></select></span>
+      <span class="field"><label for="point">النقطة x</label><input type="number" id="point" value="3" step="0.5"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">قيمة الدالة عند x</div><div class="v" id="valOut">-</div></div>
+      <div class="cell"><div class="k">المشتقة الدقيقة</div><div class="v" id="derivOut">-</div></div>
+      <div class="cell"><div class="k">قاعدة الاشتقاق</div><div class="v" id="ruleOut">-</div></div>
+      <div class="cell"><div class="k">معادلة المماس</div><div class="v" id="tangentOut">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. ميل الوتر وh</h2>
+    <p class="hint">كل ما <span class="ltr">h</span> تصغر، ميل الوتر يقرب من المشتقة. عمود الفرق بيبين قد إيه لسه فاضل.</p>
+    <table>
+      <thead><tr><th>الخطوة h</th><th>ميل الوتر</th><th>الفرق عن المشتقة</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>٣. الوتر والمماس على الرسم</h2>
+    <p class="hint">الخط الوردي هو المماس، والخط البنفسجي هو الوتر عند الخطوة اللي بتختارها.</p>
+    <div class="row">
+      <span class="field"><label for="step">الخطوة h</label><input type="number" id="step" value="1" min="0.0001" step="0.1"></span>
+    </div>
+    <svg class="chart" id="chart" viewBox="0 0 640 340" role="img" aria-label="رسم للدالة مع المماس والوتر"></svg>
+    <div class="msg" id="note3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var fn = document.getElementById('fn');
+  var point = document.getElementById('point');
+  var valOut = document.getElementById('valOut');
+  var derivOut = document.getElementById('derivOut');
+  var ruleOut = document.getElementById('ruleOut');
+  var tangentOut = document.getElementById('tangentOut');
+  var note = document.getElementById('note');
+  var tableBody = document.getElementById('tableBody');
+  var step = document.getElementById('step');
+  var chart = document.getElementById('chart');
+  var note3 = document.getElementById('note3');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function fmt(value) {
+    if (value === 0) return '0';
+    if (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-4) return value.toExponential(4);
+    return String(Number(value.toPrecision(6)));
+  }
+
+  function show() {
+    try {
+      var item = FirstPrinciples.byKey(fn.value);
+      var x = Number(point.value);
+      var v = FirstPrinciples.value(fn.value, x);
+      var d = FirstPrinciples.derivativeAt(fn.value, x);
+      var t = FirstPrinciples.tangent(fn.value, x);
+      valOut.innerHTML = '<b>' + fmt(v) + '</b>';
+      derivOut.innerHTML = '<b>' + fmt(d) + '</b>';
+      ruleOut.textContent = item.dText;
+      tangentOut.textContent = 'y = ' + fmt(t.gradient) + 'x ' + (t.intercept < 0 ? '− ' + fmt(Math.abs(t.intercept)) : '+ ' + fmt(t.intercept));
+      note.textContent = 'المماس بيمس المنحنى عند (' + fmt(x) + ', ' + fmt(v) + ') وميله ' + fmt(d) + '.';
+      note.className = 'msg good';
+      fillTable();
+      draw();
+    } catch (err) {
+      valOut.textContent = derivOut.textContent = ruleOut.textContent = tangentOut.textContent = '-';
+      note.textContent = err.message;
+      note.className = 'msg bad';
+    }
+  }
+
+  function fillTable() {
+    tableBody.textContent = '';
+    var rows;
+    try {
+      rows = FirstPrinciples.limitTable(fn.value, Number(point.value));
+    } catch (err) {
+      return;
+    }
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      var a = document.createElement('td'); a.className = 'num'; a.textContent = String(row.h);
+      var b = document.createElement('td'); b.className = 'num'; b.textContent = row.chord.toFixed(6);
+      var c = document.createElement('td'); c.className = 'num'; c.textContent = row.gap.toExponential(2);
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+      tableBody.appendChild(tr);
+    });
+  }
+
+  function draw() {
+    while (chart.firstChild) chart.removeChild(chart.firstChild);
+    var key = fn.value;
+    var x0 = Number(point.value);
+    var h = Number(step.value);
+    var half = Math.abs(x0) > 0 ? Math.max(1.5, Math.abs(x0) * 0.6) : 2;
+    var lo = x0 - half;
+    var hi = x0 + half;
+    if (FirstPrinciples.byKey(key).domain === 'positive' && lo <= 0.05) lo = 0.05;
+    if (FirstPrinciples.byKey(key).domain === 'notZero' && lo < 0 && hi > 0) { if (x0 >= 0) lo = 0.05; else hi = -0.05; }
+
+    var pts = [];
+    var steps = 160;
+    for (var i = 0; i <= steps; i += 1) {
+      var x = lo + (hi - lo) * (i / steps);
+      var y = FirstPrinciples.byKey(key).f(x);
+      if (isFinite(y)) pts.push([x, y]);
+    }
+    if (!pts.length) return;
+
+    var t = FirstPrinciples.tangent(key, x0);
+    var chordM;
+    try { chordM = FirstPrinciples.chordGradient(key, x0, h); } catch (err) { chordM = null; }
+
+    var ys = pts.map(function (p) { return p[1]; });
+    var tangentEnds = [t.gradient * lo + t.intercept, t.gradient * hi + t.intercept];
+    var chordEnds = chordM === null ? [] : [t.atY + chordM * (lo - x0), t.atY + chordM * (hi - x0)];
+    var all = ys.concat(tangentEnds, chordEnds);
+    var ymin = Math.min.apply(null, all);
+    var ymax = Math.max.apply(null, all);
+    var pad = (ymax - ymin) * 0.12 || 1;
+    ymin -= pad; ymax += pad;
+
+    var W = 640, H = 340, L = 46, R = 14, T = 14, B = 30;
+    function px(x) { return L + (x - lo) / (hi - lo) * (W - L - R); }
+    function py(y) { return H - B - (y - ymin) / (ymax - ymin) * (H - T - B); }
+
+    function line(x1, y1, x2, y2, color, width, dash) {
+      var el = document.createElementNS(NS, 'line');
+      el.setAttribute('x1', px(x1)); el.setAttribute('y1', py(y1));
+      el.setAttribute('x2', px(x2)); el.setAttribute('y2', py(y2));
+      el.setAttribute('stroke', color); el.setAttribute('stroke-width', width || 2);
+      if (dash) el.setAttribute('stroke-dasharray', dash);
+      chart.appendChild(el);
+    }
+
+    // axes
+    line(lo, 0, hi, 0, 'rgba(141,127,153,.45)', 1);
+    line(0, ymin, 0, ymax, 'rgba(141,127,153,.45)', 1);
+
+    // the curve
+    var path = document.createElementNS(NS, 'polyline');
+    path.setAttribute('points', pts.map(function (p) { return px(p[0]) + ',' + py(p[1]); }).join(' '));
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', '#9b7ad0');
+    path.setAttribute('stroke-width', '2.4');
+    chart.appendChild(path);
+
+    // tangent
+    line(lo, tangentEnds[0], hi, tangentEnds[1], '#c2648f', 2);
+    // chord
+    if (chordM !== null) {
+      line(lo, chordEnds[0], hi, chordEnds[1], '#7d9bd0', 2, '6 4');
+      line(x0, t.atY, x0 + h, t.atY + chordM * h, '#7d9bd0', 2);
+    }
+
+    // the point
+    var dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', px(x0)); dot.setAttribute('cy', py(t.atY));
+    dot.setAttribute('r', 4); dot.setAttribute('fill', '#c2648f');
+    chart.appendChild(dot);
+
+    // labels
+    var lab = document.createElementNS(NS, 'text');
+    lab.setAttribute('x', W - R); lab.setAttribute('y', H - 6);
+    lab.setAttribute('text-anchor', 'end');
+    lab.setAttribute('font-size', '12');
+    lab.setAttribute('fill', '#8d7f99');
+    lab.textContent = 'x';
+    chart.appendChild(lab);
+
+    note3.textContent = 'ميل المماس ' + fmt(t.gradient) + '، وميل الوتر عند h = ' + h + ' هو ' + (chordM === null ? '-' : fmt(chordM)) + '.';
+    note3.className = 'msg good';
+  }
+
+  function fillSelect() {
+    FirstPrinciples.functions.forEach(function (item) {
+      var option = document.createElement('option');
+      option.value = item.key;
+      option.textContent = item.label;
+      fn.appendChild(option);
+    });
+    fn.value = 'square';
+  }
+
+  fn.addEventListener('change', show);
+  point.addEventListener('input', show);
+  step.addEventListener('input', function () {
+    try {
+      draw();
+    } catch (err) {
+      note3.textContent = err.message;
+      note3.className = 'msg bad';
+    }
+  });
+
+  fillSelect();
+  show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-first-principles-derivative",
+  "version": "1.0.0",
+  "description": "The derivative from first principles: the chord gradient closing in on the tangent, with the limit table and the tangent line - an Arabic maths study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["maths", "calculus", "first principles", "derivative", "limit", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
